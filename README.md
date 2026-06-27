@@ -1,4 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) project with a server-rendered PostHog analytics dashboard.
+
+## PostHog setup
+
+Create a local `.env.local` file and add:
+
+```bash
+POSTHOG_PROJECT_ID=your_project_id
+POSTHOG_PERSONAL_API_KEY=phx_your_personal_api_key
+POSTHOG_HOST=https://us.posthog.com
+POSTHOG_ANALYSIS_WINDOW_DAYS=30
+```
+
+Use `https://eu.posthog.com` for EU cloud projects. The personal API key is read only on the server and is never sent to the browser.
+
+## Dashboard controls
+
+The dashboard reads filters from the URL query string so views are shareable and reload-safe.
+
+- `range`: `7d`, `14d`, `30d`, `90d`, `180d`, `365d`, `custom`, or `all`
+- `from` / `to`: used when `range=custom`, formatted as `YYYY-MM-DD`
+- `interval`: `day`, `week`, or `month`
+- `event`: exact event name, such as `$pageview`
+- `eventSearch`: partial event-name match
+- `page`: partial match against `$current_url`
+- `person`: partial match against `person_id`
+- `breakdown`: `event`, `page`, `person`, `browser`, `os`, or `referrer`
+- `sortBy`: `events`, `users`, or `pageviews`
+- `limit`: result rows, from `5` to `50`
 
 ## Getting Started
 
